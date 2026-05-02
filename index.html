@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Minecraft Java 伺服器下載中心</title>
+
+<style>
+body{
+  font-family:sans-serif;
+  background:#020617;
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+
+h1{
+  font-size:42px;
+}
+
+h2{
+  margin-top:40px;
+}
+
+.grid{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.card{
+  width:220px;
+  margin:15px;
+  padding:20px;
+  border-radius:16px;
+  cursor:pointer;
+  transition:0.2s;
+  background:#111827;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+img{
+  width:80px;
+  height:80px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.tag{
+  font-size:12px;
+  opacity:0.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Minecraft Java 伺服器下載中心</h1>
+
+<h2>插件伺服器</h2>
+
+<div class="grid">
+
+  <div class="card" onclick="go('paper.html')">
+    <img src="Paper.png">
+    <div>Paper</div>
+    <div class="tag">CPU低消耗/穩定</div>
+  </div>
+
+  <div class="card" onclick="go('purpur.html')">
+    <img src="Purpur.png">
+    <div>Purpur</div>
+    <div class="tag">先進</div>
+  </div>
+
+  <div class="card" onclick="go('spigot.html')">
+    <img src="Spigot.png">
+    <div>Spigot</div>
+    <div class="tag">經典</div>
+  </div>
+
+</div>
+
+<h2>模組伺服器</h2>
+
+<div class="grid">
+
+  <div class="card" onclick="go('https://files.minecraftforge.net/')">
+    <img src="Forge.png">
+    <div>Forge</div>
+    <div class="tag">穩定/模組多</div>
+  </div>
+
+  <div class="card" onclick="go('https://fabricmc.net/use/server/')">
+    <img src="Fabric.png">
+    <div>Fabric</div>
+    <div class="tag">輕量/快</div>
+  </div>
+
+</div>
+
+<script>
+function go(page){
+  window.open(page, "_blank")
+}
+</script>
+
+</body>
+</html>

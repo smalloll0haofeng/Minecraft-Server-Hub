@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Paper下載器</title>
+<style>
+body{
+  font-family:sans-serif;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:40px;
+}
+button{
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#22c55e;
+  color:white;
+}
+a{
+  color:#38bdf8;
+  text-decoration:none;
+  font-size:18px;
+}
+.box{
+  margin-top:20px;
+}
+select{
+  padding:8px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Paper Server 版本選擇下載器</h1>
+
+<div class="box">
+  <button onclick="loadLatest()">下載最新版</button>
+</div>
+
+<div class="box">
+  <select id="ver"></select>
+  <button onclick="download()">下載選擇版本</button>
+</div>
+
+<div class="box" id="out"></div>
+
+<script>
+let data
+
+fetch("paper.json")
+.then(r=>r.json())
+.then(d=>{
+  data=d
+
+  const sel=document.getElementById("ver")
+
+  for(let v in data.versions){
+    let opt=document.createElement("option")
+    opt.value=v
+    opt.text=v
+    sel.appendChild(opt)
+  }
+})
+
+function loadLatest(){
+  const v=data.latest
+  const url=data.versions[v]
+  show(v,url)
+}
+
+function download(){
+  const v=document.getElementById("ver").value
+  const url=data.versions[v]
+  show(v,url)
+}
+
+function show(v,url){
+  document.getElementById("out").innerHTML=
+  `<p>版本：${v}</p>
+   <a href="${url}" target="_blank">點我下載</a>`
+}
+</script>
+
+</body>
+</html>
